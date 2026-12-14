@@ -1,6 +1,15 @@
+import { useState, useEffect } from "react";
+import Tracklist from "./Tracklist";
+import Playlist from "./Playlist";
+import SearchBar from "./SearchBar";
+
 function App(){
   return(
-    <h1>Spotify API</h1>
+    <>
+      <SearchBar />
+      <Tracklist />
+      <Playlist />
+    </>
   )
 }
 export default App;
