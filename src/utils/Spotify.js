@@ -34,26 +34,23 @@ import { redirect } from "./spotifyAuth";
         authorization: `Bearer ${accessToken}`,
         'content-type': 'application/json'
       },
-      body: {
-        name: JSON.stringify(name)
-      }
-    }).then(async res => {
-      if(res.ok){
-        const addSongs = await fetch(`https://api.spotify.com/v1/playlists/${result.id}/items`, {
-          method: 'POST',
-          headers:{
-            authorization: `Bearer ${accessToken}`,
-            'content-type': 'application/json'
-          },
-          body: {
-            uris: JSON.stringify(playlist)
-          }
-        })
-      } else {throw new Error('Error creating playlist')}
-    }).then(res => {
-      if(res.ok) return true
-      throw new Error('Error adding songs')
+      body: JSON.stringify({name})
     })
+    if(response.ok){
+      const result = await response.json()
+      const addSongs = await fetch(`https://api.spotify.com/v1/playlists/${result.id}/items`, {
+        method: 'POST',
+        headers:{
+          authorization: `Bearer ${accessToken}`,
+          'content-type': 'application/json'
+        },
+        body: JSON.stringify({uris: playlist})
+      })
+      if(addSongs.ok) return true;
+      throw new Error('Error adding songs')
+    } else {
+      throw new Error('Error creating playlist')
+    }
   }
 
   export {searchTrack, createPlaylist}

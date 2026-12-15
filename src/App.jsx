@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Results from "./Results";
 import Playlist from "./Playlist";
 import SearchBar from "./SearchBar";
@@ -9,12 +9,15 @@ function App(){
   const [accessToken, setAccessToken] = useState(null)
   const [tracks, setTracks] = useState([]);
   const [playlist, setPlaylist] = useState([]);
+  const hasRun = useRef(false);
 
   if(accessToken) console.log('Logged in')
 
   useEffect(()=> {
     if(window.location.pathname === '/callback'){
       const code = getAuthCode();
+      if(hasRun.current) return;
+      hasRun.current = true;
       getAccessToken(code)
       .then(response => {
         if(response.access_token) setAccessToken(response.access_token)

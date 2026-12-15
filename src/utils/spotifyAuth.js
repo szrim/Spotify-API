@@ -67,4 +67,23 @@ const getAccessToken = async code => {
   return parse;
 }
 
-export {getAccessToken, redirect, getAuthCode}
+const getRefreshToken = async ({refresh_token}) => {
+  const params = new URLSearchParams({
+      grant_type: 'refresh_token',
+      refresh_token,
+      client_id: clientId
+    }
+  )
+  const response = await fetch('https://accounts.spotify.com/api/token', {
+    method: 'POST',
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: params
+  })
+
+  if(response.ok) return await response.json()
+  throw new Error('Error getting refresh token')
+}
+
+export {getAccessToken, redirect, getAuthCode, getRefreshToken}
