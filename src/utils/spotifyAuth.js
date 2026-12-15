@@ -67,10 +67,10 @@ const getAccessToken = async code => {
   return parse;
 }
 
-const getRefreshToken = async ({refresh_token}) => {
+const getRefreshToken = async (token) => {
   const params = new URLSearchParams({
       grant_type: 'refresh_token',
-      refresh_token,
+      refresh_token: token,
       client_id: clientId
     }
   )
