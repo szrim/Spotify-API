@@ -11,9 +11,6 @@ import { redirect } from "./spotifyAuth";
     if(!response.ok) throw new Error('Error fetching song');
     const parsed = await response.json();
 
-    console.log('tracks:')
-    console.log(parsed.tracks.items)
-
     const result = parsed.tracks.items.map(item => {
       return {
         id: item.id,

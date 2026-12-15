@@ -17,6 +17,8 @@ function App(){
   
   useEffect(()=> {
     if(accessToken) console.log('Logged in')
+    const savedTerm = sessionStorage.getItem('searchTerm') || '';
+    setSearchTerm(savedTerm)
     if(window.location.pathname === '/callback'){
       const code = getAuthCode();
       if(hasRun.current) return;
@@ -28,6 +30,7 @@ function App(){
           setRefreshToken(response.refresh_token)
           setExpiresAt(Date.now() + response.expires_in * 1000)
         } 
+        handleSearch(savedTerm, response.access_token)
         window.history.replaceState({}, document.title, '/');
       })
       .catch(e => {
@@ -56,13 +59,12 @@ function App(){
 
   }, [expiresAt, refreshToken])
 
-  const handleSearch = async query => {
+  const handleSearch = async (query, token = accessToken) => {
     if(!query.trim()) return;
     sessionStorage.setItem('searchTerm', query);
-    if(!accessToken) return redirect();
-    setSearchTerm(sessionStorage.getItem('searchTerm'));
+    if(!token) return redirect();
     sessionStorage.removeItem('searchTerm');
-    const result = await searchTrack(query, accessToken)
+    const result = await searchTrack(query, token)
     const filteredResults = result.filter(track => !playlist.some(playlistTrack => playlistTrack.id === track.id));
 
     setTracks(filteredResults);
@@ -91,7 +93,7 @@ function App(){
 
   return(
     <>
-      <SearchBar onSearch={handleSearch} term={searchTerm} setTerm={data => setSearchTerm(data)}/>
+      <SearchBar onSearch={handleSearch}/>
       <Results list={tracks} onAdd={handleAdd}/>
       <Playlist list={playlist} onRemove={handleRemove} onSave={name=> handlePlaylistCreation(name)}/>
     </>
