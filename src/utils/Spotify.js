@@ -18,17 +18,20 @@ const requestUrl = `https://accounts.spotify.com/authorize
     const response = await fetch(searchUrl, {
       method: "GET",
       headers: {
-        authorization: 'Bearer'
+        authorization: `Bearer`
       }
     })
     if(!response.ok) throw new Error('Error fetching song');
     const parsed = response.json();
+
+    
 
     const result = parsed.map(item => {
       return {
         id: item.id,
         name: item.name,
         artist: item.artists,
+        album: item.album,
         uri: item.uri
       }})
     return result;
