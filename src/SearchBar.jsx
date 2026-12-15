@@ -1,17 +1,15 @@
 import { useState } from "react";
 
-function SearchBar({onSearch}){
-
-  const [input, setInput] = useState('')
+function SearchBar({onSearch, term, setTerm}){
   
   const handleClick = () => {
-    onSearch(input);
-    setInput('')
+    onSearch(term);
+    setTerm('')
   }
 
   return (
     <>
-    <input value={input} onChange={e => {setInput(e.target.value)}} placeholder="Search by Song or Artist"></input>
+    <input value={term} onChange={e => {setTerm(e.target.value)}} placeholder="Search by Song or Artist"></input>
     <button onClick={handleClick}>Search</button>
     </>
   )

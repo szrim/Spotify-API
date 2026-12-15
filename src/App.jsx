@@ -11,6 +11,7 @@ function App(){
   const [expiresAt, setExpiresAt] = useState(null)
   const [tracks, setTracks] = useState([]);
   const [playlist, setPlaylist] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('')
   const hasRun = useRef(false);
 
   
@@ -27,6 +28,7 @@ function App(){
           setRefreshToken(response.refresh_token)
           setExpiresAt(Date.now() + response.expires_in * 1000)
         } 
+        window.history.replaceState({}, document.title, '/');
       })
       .catch(e => {
         console.log(e)
@@ -44,11 +46,9 @@ function App(){
         }
         setAccessToken(res.access_token)
         setExpiresAt(Date.now() + res.expires_in * 1000)
-      })
+      }).catch(e => { throw new Error(e)})
 
-    }, delay).catch(e =>{
-      throw new Error(e)
-    })
+    }, delay)
 
     return () => {
       clearTimeout(timer)
@@ -57,9 +57,16 @@ function App(){
   }, [expiresAt, refreshToken])
 
   const handleSearch = async query => {
+    if(!query.trim()) return;
+    sessionStorage.setItem('searchTerm', query);
     if(!accessToken) return redirect();
+    setSearchTerm(sessionStorage.getItem('searchTerm'));
+    sessionStorage.removeItem('searchTerm');
     const result = await searchTrack(query, accessToken)
-    setTracks(result);
+    const filteredResults = result.filter(track => !playlist.some(playlistTrack => playlistTrack.id === track.id));
+
+    setTracks(filteredResults);
+    return;
   }
 
   const handleAdd = id => {
@@ -74,11 +81,19 @@ function App(){
     setPlaylist(prev => prev.filter(item => item.id !== id))
   }
 
+  const handlePlaylistCreation = name => {
+    if(name.trim() && playlist.length > 0){
+      createPlaylist(name, playlist, accessToken).then(res => {
+        if(res) setPlaylist([]);
+      })
+    }
+  }
+
   return(
     <>
-      <SearchBar onSearch={handleSearch}/>
+      <SearchBar onSearch={handleSearch} term={searchTerm} setTerm={data => setSearchTerm(data)}/>
       <Results list={tracks} onAdd={handleAdd}/>
-      <Playlist list={playlist} onRemove={handleRemove} onSave={name=> createPlaylist(name, playlist, accessToken)}/>
+      <Playlist list={playlist} onRemove={handleRemove} onSave={name=> handlePlaylistCreation(name)}/>
     </>
   )
 }
