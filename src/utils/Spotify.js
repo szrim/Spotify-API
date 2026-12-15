@@ -1,18 +1,3 @@
-const clientId = import.meta.env.VITE_CLIENT_ID;
-
-const requestUrl = `https://accounts.spotify.com/authorize
-  ?client_id=${clientId}
-  &response_type=code
-  &redirect_uri=http://127.0.0.1:5173/callback
-  &state=RANDOM_STATE
-  &scope=user-read-private%20user-read-email
-  &code_challenge_method=S256
-  &code_challenge=CODE_CHALLENGE`;
-
-  const getAccessToken = async () => {
-    const request = await fetch(url)
-  }
-
   const searchTrack = async query => {
     const searchUrl =`https://api.spotify.com/v1/search?q=${query}&type=track&limit=10&offset=0`;
     const response = await fetch(searchUrl, {
@@ -23,8 +8,6 @@ const requestUrl = `https://accounts.spotify.com/authorize
     })
     if(!response.ok) throw new Error('Error fetching song');
     const parsed = response.json();
-
-    
 
     const result = parsed.map(item => {
       return {
@@ -66,4 +49,4 @@ const requestUrl = `https://accounts.spotify.com/authorize
     })
   }
 
-  export {searchTrack, getAccessToken, createPlaylist}
+  export {searchTrack, createPlaylist}
