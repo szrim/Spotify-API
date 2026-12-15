@@ -1,15 +1,15 @@
-  const searchTrack = async query => {
+  const searchTrack = async (query, accessToken) => {
     const searchUrl =`https://api.spotify.com/v1/search?q=${query}&type=track&limit=10&offset=0`;
     const response = await fetch(searchUrl, {
       method: "GET",
       headers: {
-        authorization: `Bearer`
+        authorization: `Bearer ${accessToken}`
       }
     })
     if(!response.ok) throw new Error('Error fetching song');
-    const parsed = response.json();
+    const parsed = await response.json();
 
-    const result = parsed.map(item => {
+    const result = parsed.track.items.map(item => {
       return {
         id: item.id,
         name: item.name,
@@ -20,23 +20,25 @@
     return result;
   }
 
-  const createPlaylist = async (name, tracks) => {
+  const createPlaylist = async (name, tracks, accessToken) => {
     const playlist = tracks.map(track => track.uri);
     const response = await fetch('https://api.spotify.com/v1/me/playlists', {
       method: 'POST',
       headers: {
-        authorization: `Bearer`,
+        authorization: `Bearer ${accessToken}`,
         'content-type': 'application/json'
       },
       body: {
-        name
+        name: JSON.stringify(name)
       }
     }).then(async res => {
       if(res.ok){
-        const addSongs = await fetch(`https://api.spotify.com/v1/playlists/${res.id}/items`, {
+        const result = res.json()
+        const addSongs = await fetch(`https://api.spotify.com/v1/playlists/${result.id}/items`, {
           method: 'POST',
           headers:{
-            authorization: `Bearer`
+            authorization: `Bearer ${accessToken}`,
+            'content-type': 'application/json'
           },
           body: {
             uris: JSON.stringify(playlist)

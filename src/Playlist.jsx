@@ -7,9 +7,9 @@ function Playlist({list, onRemove, onSave}){
 
   return(
     <>
-    <input value={input} onChange={() => handleInput(e)}placeholder="Playlist Name"></input>
+    <input value={input} onChange={e => handleInput(e)}placeholder="Playlist Name"></input>
     <Tracklist list={list} onRemove={onRemove}isRemoval={true}/>
-    <button onClick={onSave}>Save Playlist</button>
+    <button onClick={() => onSave(input)}>Save Playlist</button>
     </>
   )
 }

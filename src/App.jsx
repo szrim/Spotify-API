@@ -16,7 +16,7 @@ function App(){
     if (code) {
       getAccessToken(code)
         .then(data => {
-          console.log(data);
+          setAccessToken(data.access_token);
         })
         .catch(error => {
           console.error(error);
@@ -28,7 +28,7 @@ function App(){
   const [playlist, setPlaylist] = useState([]);
 
   const handleSearch = async query => {
-    const result = await searchTrack(query)
+    const result = await searchTrack(query, accessToken)
     .then(res => setTracks(res))
   }
 
@@ -51,7 +51,7 @@ function App(){
     </button>
       <SearchBar onSearch={handleSearch}/>
       <Results list={tracks} onAdd={handleAdd}/>
-      <Playlist list={playlist} onRemove={handleRemove} onSave={()=> createPlaylist(playlist)}/>
+      <Playlist list={playlist} onRemove={handleRemove} onSave={name=> createPlaylist(name, playlist, accessToken)}/>
     </>
   )
 }
