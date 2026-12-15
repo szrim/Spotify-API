@@ -3,33 +3,32 @@ import Results from "./Results";
 import Playlist from "./Playlist";
 import SearchBar from "./SearchBar";
 import { createPlaylist, searchTrack } from "./utils/Spotify";
-import { getAccessToken, redirect } from "./utils/spotifyAuth";
-import mockData from "./utils/mockData";
+import { getAccessToken, redirect, getAuthCode } from "./utils/spotifyAuth";
 
 function App(){
   const [accessToken, setAccessToken] = useState(null)
-  useEffect(() => {
-  if (window.location.pathname === '/callback') {
-    const params = new URLSearchParams(window.location.search);
-    const code = params.get('code');
-
-    if (code) {
-      getAccessToken(code)
-        .then(data => {
-          setAccessToken(data.access_token);
-        })
-        .catch(error => {
-          console.error(error);
-        });
-    }
-  }
-}, []);
-  const [tracks, setTracks] = useState(mockData);
+  const [tracks, setTracks] = useState([]);
   const [playlist, setPlaylist] = useState([]);
 
+  if(accessToken) console.log('Logged in')
+
+  useEffect(()=> {
+    if(window.location.pathname === '/callback'){
+      const code = getAuthCode();
+      getAccessToken(code)
+      .then(response => {
+        if(response.access_token) setAccessToken(response.access_token)
+      })
+      .catch(e => {
+        console.log(e)
+      })
+    }
+  }, [])
+
   const handleSearch = async query => {
+    if(!accessToken) return redirect();
     const result = await searchTrack(query, accessToken)
-    .then(res => setTracks(res))
+    setTracks(result);
   }
 
   const handleAdd = id => {
@@ -46,9 +45,6 @@ function App(){
 
   return(
     <>
-    <button onClick={redirect}>
-    Login with Spotify
-    </button>
       <SearchBar onSearch={handleSearch}/>
       <Results list={tracks} onAdd={handleAdd}/>
       <Playlist list={playlist} onRemove={handleRemove} onSave={name=> createPlaylist(name, playlist, accessToken)}/>

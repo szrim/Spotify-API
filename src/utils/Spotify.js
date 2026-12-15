@@ -1,3 +1,5 @@
+import { redirect } from "./spotifyAuth";
+
   const searchTrack = async (query, accessToken) => {
     const searchUrl =`https://api.spotify.com/v1/search?q=${query}&type=track&limit=10&offset=0`;
     const response = await fetch(searchUrl, {
@@ -9,18 +11,22 @@
     if(!response.ok) throw new Error('Error fetching song');
     const parsed = await response.json();
 
-    const result = parsed.track.items.map(item => {
+    console.log('tracks:')
+    console.log(parsed.tracks.items)
+
+    const result = parsed.tracks.items.map(item => {
       return {
         id: item.id,
         name: item.name,
-        artist: item.artists,
-        album: item.album,
+        artist: item.artists[0].name,
+        album: item.album.name,
         uri: item.uri
       }})
     return result;
   }
 
   const createPlaylist = async (name, tracks, accessToken) => {
+    if(!accessToken) redirect()
     const playlist = tracks.map(track => track.uri);
     const response = await fetch('https://api.spotify.com/v1/me/playlists', {
       method: 'POST',
@@ -33,7 +39,6 @@
       }
     }).then(async res => {
       if(res.ok){
-        const result = res.json()
         const addSongs = await fetch(`https://api.spotify.com/v1/playlists/${result.id}/items`, {
           method: 'POST',
           headers:{
