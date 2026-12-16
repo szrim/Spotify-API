@@ -8,7 +8,7 @@ import { redirect } from "./spotifyAuth";
         authorization: `Bearer ${accessToken}`
       }
     })
-    if(!response.ok) throw new Error('Error fetching song');
+    if(!response.ok) return false;
     const parsed = await response.json();
 
     const result = parsed.tracks.items.map(item => {
@@ -19,6 +19,7 @@ import { redirect } from "./spotifyAuth";
         album: item.album.name,
         uri: item.uri
       }})
+    if(!result) return false;
     return result;
   }
 
@@ -44,9 +45,9 @@ import { redirect } from "./spotifyAuth";
         body: JSON.stringify({uris: playlist})
       })
       if(addSongs.ok) return true;
-      throw new Error('Error adding songs')
+      return new Error('Error adding songs')
     } else {
-      throw new Error('Error creating playlist')
+      return new Error('Error creating playlist')
     }
   }
 

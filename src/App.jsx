@@ -12,6 +12,7 @@ function App(){
   const [tracks, setTracks] = useState([]);
   const [playlist, setPlaylist] = useState([]);
   const [searchTerm, setSearchTerm] = useState('')
+  const [status, setStatus] = useState('idle')
   const hasRun = useRef(false);
 
   
@@ -64,9 +65,12 @@ function App(){
     sessionStorage.setItem('searchTerm', query);
     if(!token) return redirect();
     sessionStorage.removeItem('searchTerm');
+    setStatus('loading')
     const result = await searchTrack(query, token)
     const filteredResults = result.filter(track => !playlist.some(playlistTrack => playlistTrack.id === track.id));
-
+    if(!result) return setStatus('error')
+    if(filteredResults.length < 1) return setStatus('empty');
+    setStatus('success')
     setTracks(filteredResults);
     return;
   }
@@ -94,7 +98,7 @@ function App(){
   return(
     <>
       <SearchBar onSearch={handleSearch}/>
-      <Results list={tracks} onAdd={handleAdd}/>
+      <Results list={tracks} onAdd={handleAdd} status={status}/>
       <Playlist list={playlist} onRemove={handleRemove} onSave={name=> handlePlaylistCreation(name)}/>
     </>
   )
