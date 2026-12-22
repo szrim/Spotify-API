@@ -1,12 +1,13 @@
 import { redirect } from "./spotifyAuth";
 
-  const searchTrack = async (query, accessToken) => {
+  const searchTrack = async (query, accessToken, signal) => {
     const searchUrl =`https://api.spotify.com/v1/search?q=${query}&type=track&limit=10&offset=0`;
     const response = await fetch(searchUrl, {
       method: "GET",
       headers: {
         authorization: `Bearer ${accessToken}`
-      }
+      },
+      signal
     })
     if(!response.ok) return false;
     const parsed = await response.json();
@@ -47,7 +48,7 @@ import { redirect } from "./spotifyAuth";
       if(addSongs.ok) return true;
       return new Error('Error adding songs')
     } else {
-      return new Error('Error creating playlist')
+      return false;
     }
   }
 

@@ -1,19 +1,19 @@
 import { useState } from "react";
+import styles from './styles/SearchBar.module.css';
 
 function SearchBar({onSearch}){
 
   const [input, setInput] = useState('')
   
-  const handleClick = () => {
-    onSearch(input);
-    setInput('')
+  const handleSearch = val => {
+    setInput(val)
+    onSearch(val);
   }
 
   return (
-    <>
-    <input value={input} onChange={e => {setInput(e.target.value)}} placeholder="Search by Song or Artist"></input>
-    <button onClick={handleClick}>Search</button>
-    </>
+    <div className={styles.searchDiv}>
+    <input type='search' value={input} onChange={e => {handleSearch(e.target.value)}} placeholder="Search by Song or Artist"></input>
+    </div>
   )
 }
 

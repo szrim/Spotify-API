@@ -43,3 +43,49 @@ body {
   text-transform: uppercase;
   color: #1DB954;
 }
+
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  background: #14532d;
+  color: white;
+  border: 1px solid rgba(29, 185, 84, 0.5);
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+
+  animation: toastIn 0.35s ease-out;
+}
+
+.errorToast {
+  background: #451C1C;
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+.emptyToast {
+  background: #292313;
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  color: #FBBF24;
+}
+.emptyToast span {
+  color: #FBBF24;
+  font-size: 18px;
+  font-weight: bold;
+}

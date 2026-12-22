@@ -7,3 +7,139 @@
   background: #141B16;
   height: 600px;
 }
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px 0;
+}
+
+.loading p{
+  margin: 0;
+  color: #A7B3AA;
+  font-size: 0.9rem;
+  letter-spacing: 0.3px;
+}
+
+.equalizer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 40px;
+}
+
+@keyframes equalize {
+  0%, 100% {
+    transform: scaleY(0.4);
+  }
+
+  50% {
+    transform: scaleY(1.5);
+  }
+}
+
+
+.equalizer span {
+  display: block;
+  width: 6px;
+  height: 20px;
+  background-color: #1DB954;
+  border-radius: 10px;
+  animation: equalize 0.8s ease-in-out infinite;
+}
+
+.equalizer span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.equalizer span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.equalizer span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.equalizer span:nth-child(4) {
+  animation-delay: 0.1s;
+}
+
+.discovery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 45px 20px;
+  gap: 12px;
+}
+
+.discoveryIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(29, 185, 84, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.discoveryIcon span {
+  color: #1DB954;
+  font-size: 2.5rem;
+}
+
+.discovery h3 {
+  margin: 0;
+  color: white;
+  font-size: 1.1rem;
+}
+
+.discovery p {
+  margin: 0;
+  color: #A7B3AA;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 260px;
+}
+
+.noResults{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 45px 20px;
+  gap: 12px;
+}
+
+.noResultsIcon{
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.noResultsIcon span {
+  font-size: 2rem;
+}
+
+.noResults h3 {
+  margin: 0;
+  color: white;
+  font-size: 1.1rem;
+}
+
+.noResults p {
+  margin: 0;
+  color: #A7B3AA;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 260px;
+}

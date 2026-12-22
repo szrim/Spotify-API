@@ -44,3 +44,79 @@
   transform: translateY(-2px);
   cursor: pointer;
 }
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 45px 20px;
+  gap: 12px;
+}
+
+.emptyIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(29, 185, 84, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emptyIcon span {
+  color: #1DB954;
+  font-size: 2rem;
+}
+
+.emptyState h3 {
+  margin: 0;
+  color: white;
+  font-size: 1.1rem;
+}
+
+.emptyState p {
+  margin: 0;
+  color: #A7B3AA;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 260px;
+}
+
+.playlistLoading{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 45px 20px;
+  gap: 12px;
+  text-align: center;
+}
+
+@keyframes spin{
+  to{
+    transform: rotate(360deg);
+  }
+}
+
+.playlistLoading h3 {
+  margin: 0;
+  color: white;
+  font-size: 1.1rem;
+}
+
+.playlistLoading p {
+  margin: 0;
+  color: #A7B3AA;
+  font-size: 0.85rem;
+}
+
+.spinner{
+  width: 35px;
+  height: 35px;
+  border: 3px solid rgba(29, 185, 84, 0.15);
+  border-top-color: #1DB954;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}

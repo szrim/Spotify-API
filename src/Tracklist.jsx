@@ -1,12 +1,13 @@
 import Track from "./Track";
+import styles from './styles/Tracklist.module.css';
 function Tracklist({list, onRemove, onAdd, isRemoval}){
   const result = list.map(item => {
-    return isRemoval ? <Track key={item.id}data={item} onRemove={onRemove} isRemoval={true}/> :  <Track key={item.id} data={item} onAdd={onAdd} isRemoval={false}/>
+    return isRemoval ? <Track key={item.listId}data={item} onRemove={onRemove} isRemoval={true}/> :  <Track key={item.listId} data={item} onAdd={onAdd} isRemoval={false}/>
   })
 
   return (
-    <div>
-      {result.length > 0 ? result : ''}
+    <div className={styles.tracklistDiv}>
+      {result}
     </div>
   )
 }

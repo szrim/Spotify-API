@@ -4,6 +4,7 @@ import Playlist from "./Playlist";
 import SearchBar from "./SearchBar";
 import { createPlaylist, searchTrack } from "./utils/Spotify";
 import { getAccessToken, redirect, getAuthCode, getRefreshToken } from "./utils/spotifyAuth";
+import styles from './styles/App.module.css'
 
 function App(){
   const [accessToken, setAccessToken] = useState(null)
@@ -11,15 +12,22 @@ function App(){
   const [expiresAt, setExpiresAt] = useState(null)
   const [tracks, setTracks] = useState([]);
   const [playlist, setPlaylist] = useState([]);
-  const [searchTerm, setSearchTerm] = useState('')
   const [status, setStatus] = useState('idle')
+  const [playlistStat, setPlaylistStat] = useState('empty')
   const hasRun = useRef(false);
+  const controllerRef = useRef(null);
 
+
+  useEffect(() => {
+    if(playlistStat !== 'success' && playlistStat !== 'error' && playlistStat !== 'emptyName') return;
+    const timer = setTimeout(() => {
+      setPlaylistStat(playlistStat==='success' ? 'empty' : 'idle')
+    }, 2000);
+    return () => clearTimeout(timer)
+  }, [playlistStat])
   
   useEffect(()=> {
     if(accessToken) console.log('Logged in')
-    const savedTerm = sessionStorage.getItem('searchTerm') || '';
-    setSearchTerm(savedTerm)
     if(window.location.pathname === '/callback'){
       const code = getAuthCode();
       if(hasRun.current) return;
@@ -31,7 +39,6 @@ function App(){
           setRefreshToken(response.refresh_token)
           setExpiresAt(Date.now() + response.expires_in * 1000)
         } 
-        handleSearch(savedTerm, response.access_token)
         window.history.replaceState({}, document.title, '/');
       })
       .catch(e => {
@@ -61,45 +68,86 @@ function App(){
   }, [expiresAt, refreshToken])
 
   const handleSearch = async (query, token = accessToken) => {
-    if(!query.trim()) return;
-    sessionStorage.setItem('searchTerm', query);
+    controllerRef.current?.abort()
+    if(!query.trim()) return setStatus('idle');
     if(!token) return redirect();
-    sessionStorage.removeItem('searchTerm');
-    setStatus('loading')
-    const result = await searchTrack(query, token)
-    const filteredResults = result.filter(track => !playlist.some(playlistTrack => playlistTrack.id === track.id));
-    if(!result) return setStatus('error')
-    if(filteredResults.length < 1) return setStatus('empty');
-    setStatus('success')
-    setTracks(filteredResults);
-    return;
+
+    const controller = new AbortController()
+    controllerRef.current = controller;
+    try{
+      setStatus('loading')
+      const result = await searchTrack(query, token, controller.signal)
+      if(controllerRef.current !== controller) return
+      if(!result) return setStatus('error')
+      const filteredResults = result.filter(track => !playlist.some(playlistTrack => playlistTrack.id === track.id));
+      
+      if(filteredResults.length < 1) return setStatus('empty');
+      setStatus('success')
+      setTracks(filteredResults);
+      return;
+    } catch(e){
+      if(controllerRef.current !== controller) return
+      if(e.name === 'AbortError') return;
+      return setStatus('error')
+    } 
   }
 
   const handleAdd = id => {
     const trackToAdd = tracks.find(item => item.id === id);
+    setPlaylistStat('idle')
     setPlaylist(prev => [
       ...prev,
-      trackToAdd
+      {
+        ...trackToAdd,
+        listId: crypto.randomUUID()
+      }
     ])
   }
 
   const handleRemove = id => {
-    setPlaylist(prev => prev.filter(item => item.id !== id))
+    setPlaylist(prev => {
+      const newArr = prev.filter(item => item.listId !== id)
+      if(newArr.length < 1) setPlaylistStat('empty')
+      return newArr;
+    })
   }
 
   const handlePlaylistCreation = name => {
     if(name.trim() && playlist.length > 0){
+      setPlaylistStat('loading')
       createPlaylist(name, playlist, accessToken).then(res => {
-        if(res) setPlaylist([]);
+        if(res){
+          setPlaylist([])
+          return setPlaylistStat('success')
+        }
+        return setPlaylistStat('error')
+      }).catch(e => {
+        return setPlaylistStat('error')
       })
-    }
+    } else if(!name.trim() && playlist.length > 0) return setPlaylistStat('emptyName')
   }
 
   return(
     <>
+    <header className={styles.header}>
+      <h1>Jammming</h1>
+      <h3>Discover tracks, and build your next playlist.</h3>
+      <p className={styles.credit}>A Spotify API Project by SZRim</p>
+    </header>
+    {(playlistStat === 'success' || playlistStat === 'error' || playlistStat === 'emptyName') && (
+      <div className={`${styles.toast} ${
+        playlistStat === 'error' ? styles.errorToast : playlistStat === 'emptyName' ? styles.emptyToast : ''}`}>
+        <span>{playlistStat === 'success' ? '✓' : playlistStat==='error' ? '!' : '⚠'}</span>
+        {playlistStat === 'success'
+          ? 'Playlist created successfully!'
+          : playlistStat==='error'? "Couldn't create playlist. Please try again." :'Playlist name required — Give your playlist a name before saving.'}
+      </div>
+    )}
+    <div className={styles.app}>
       <SearchBar onSearch={handleSearch}/>
       <Results list={tracks} onAdd={handleAdd} status={status}/>
-      <Playlist list={playlist} onRemove={handleRemove} onSave={name=> handlePlaylistCreation(name)}/>
+      <Playlist list={playlist} onRemove={handleRemove} onSave={name=> handlePlaylistCreation(name)} status={playlistStat}/>
+    </div>
     </>
   )
 }
