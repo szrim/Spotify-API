@@ -1,0 +1,46 @@
+.playlist{
+  grid-row-start: 2;
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  gap: 1 rem;
+  background: #141B16;
+  height: 600px;
+  text-align: center;
+}
+
+.playlist input {
+  background: transparent;
+  align-self: center;
+  color: white;
+  border: none;
+  border-bottom: 1px solid #52675A;
+  border-radius: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 8px 4px;
+  width: 75%;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.playlist input:focus {
+  border-bottom: 2px solid #1DB954;
+}
+
+.button{
+  width: 25%;
+  align-self: center;
+  border-radius: 8px;
+  color: black;
+  background: #1DB954;
+  padding: 5px;
+}
+
+.button:hover {
+  background: #E5484D;
+  color: white;
+  transform: translateY(-2px);
+  cursor: pointer;
+}

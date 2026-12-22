@@ -1,0 +1,10 @@
+.tracklistDiv{
+  display: flex;
+  margin: 2% 5%;
+  flex-direction: column;
+  align-content: space-around;
+  justify-content: start;
+  overflow-y: auto;
+  width: 85%;
+  align-self: center;
+}

@@ -1,0 +1,21 @@
+.searchDiv{
+  grid-column: 1 /-1;
+  justify-self: center;
+}
+.searchDiv input{
+  text-align: center;
+  background: #141A16;
+  color: white;
+  border: 1px solid #303B33;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchDiv input:focus{
+  outline: none;
+  border: 1px solid #1DB954;
+  box-shadow: 0 0 8px rgba(29, 185, 84, 0.25);
+}
+

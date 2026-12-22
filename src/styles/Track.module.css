@@ -1,0 +1,66 @@
+.trackDiv{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 5px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+
+.trackDiv:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.info{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  width: 70%;
+}
+
+.info h3{
+  margin: 0;
+  font-size: 1rem;
+}
+.info p{
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.remove{
+  color: white;
+  background: #202A23;
+}
+
+.remove:hover{
+  background: #E5484D;
+  cursor:pointer;
+  transform: translateY(-2px);
+}
+
+.trackDiv button{
+  width: 3rem;
+  padding: 1em;
+  margin: 0 1rem;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.add{
+  background: #1DB954;
+  color: black;
+}
+
+.add:hover{
+  background: #1ED760;
+  cursor:pointer;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(29, 185, 84, 0.3);
+}
