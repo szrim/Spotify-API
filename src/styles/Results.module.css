@@ -5,7 +5,8 @@
   flex-direction: column;
   text-align: center;
   background: #141B16;
-  height: 500px;
+  height: 700px;
+  border-radius: 1rem;
 }
 
 .loading {
@@ -142,4 +143,46 @@
   font-size: 0.9rem;
   line-height: 1.5;
   max-width: 260px;
+}
+
+@media only screen and (max-width: 1300px){
+  .resultsDiv{
+    height: 600px;
+    border-radius: 2rem;
+  }
+  .discoveryIcon{
+    width: 100px;
+    height: 100px;
+    margin-top: 1rem;
+  }
+
+  .discoveryIcon span{
+    font-size: 3rem;
+  }
+  .discovery h3 {
+    font-size: 1.7rem;
+  }
+  .discovery p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    max-width: 400px;
+  }
+}
+
+@media only screen and (max-width: 500px){
+  .discoveryIcon{
+    width: 65px;
+    height: 65px;
+    margin-top: 0.85rem;
+  }
+
+  .discoveryIcon span{
+    font-size: 2rem;
+  }
+  .discovery h3 {
+    font-size: 1.5rem;
+  }
+  .discovery p {
+    font-size: 1rem;
+  }
 }

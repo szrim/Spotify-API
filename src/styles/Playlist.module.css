@@ -5,9 +5,11 @@
   align-content: center;
   gap: 1 rem;
   background: #141B16;
-  height: 500px;
+  height: 700px;
   text-align: center;
+  border-radius: 1rem;
 }
+
 
 .playlist input {
   background: transparent;
@@ -120,3 +122,60 @@
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
+
+@media only screen and (max-width: 1300px){
+  .playlist{
+    grid-row-start: 3;
+    min-height: 600px;
+    border-radius: 2rem;
+  }
+  .emptyIcon{
+    width: 100px;
+    height: 100px;
+    margin-top: 1rem;
+  }
+
+  .emptyIcon span {
+    font-size: 3rem;
+  }
+  .emptyState h3 {
+    font-size: 1.7rem;
+  }
+  .emptyState p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    max-width: 400px;
+  }
+}
+
+@media only screen and (max-width: 550px) {
+  .playlist{
+    background: #141B16;
+    min-height: 600px;
+  }
+  .playlist input {
+    font-size: 1.2rem;
+    padding: 10px 0px;
+  }
+  .emptyIcon{
+    width: 65px;
+    height: 65px;
+    margin-top: 0.85rem;
+
+  }
+  .emptyIcon span{
+    font-size: 2rem;
+  }
+  .emptyState h3 {
+    font-size: 1.5rem;
+  }
+  .emptyState p {
+    font-size: 1rem;
+  }
+  .button{
+    font-size: 0.7rem;
+    padding: 8px 5px;
+    margin-top: 10px;
+  }
+}
+
