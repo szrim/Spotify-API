@@ -18,9 +18,16 @@ function App(){
   const controllerRef = useRef(null);
   
   useEffect(()=> {
+    if(!sessionStorage.getItem('refresh_token')) return;
     if(!refreshToken && !expiresAt){
-      setRefreshToken(sessionStorage.getItem('refresh_token'))
-      setExpiresAt(sessionStorage.getItem('expires_at'))
+      getRefreshToken(sessionStorage.getItem('refresh_token')).then(res => {
+        if(res.access_token){
+          setAccessToken(res.access_token)
+          setExpiresAt(Date.now() + res.expires_in * 1000)
+          if(res.refreshToken) setRefreshToken(res.refreshToken)
+            return;
+        }
+      }).catch(err => {throw new Error(err)})
       return;
     }
     sessionStorage.setItem('refresh_token', refreshToken)
