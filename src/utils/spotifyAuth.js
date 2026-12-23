@@ -63,7 +63,8 @@ const getAccessToken = async code => {
   const parse = await response.json();
 
   if(!response.ok) throw new Error(parse.error)
-    console.log('logging in')
+  sessionStorage.setItem('refresh_token', parse.refresh_token)
+  sessionStorage.setItem('expires_in', parse.expires_in)
   return parse;
 }
 
@@ -83,7 +84,7 @@ const getRefreshToken = async (token) => {
   })
 
   if(response.ok) return await response.json()
-  throw new Error('Error getting refresh token')
+    throw new Error('Error getting refresh token')
 }
 
 export {getAccessToken, redirect, getAuthCode, getRefreshToken}
