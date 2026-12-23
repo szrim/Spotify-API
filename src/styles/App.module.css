@@ -211,6 +211,7 @@ body {
     .logout button{
       width: 60px;
       padding: 0.5rem 0;
+      margin-bottom: 2rem;
     }
     .header{
       padding-top: 25px;
