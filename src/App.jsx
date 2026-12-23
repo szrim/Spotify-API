@@ -16,7 +16,8 @@ function App(){
   const [playlistStat, setPlaylistStat] = useState('empty')
   const hasRun = useRef(false);
   const controllerRef = useRef(null);
-  
+  const [loggingOut, setLoggingOut] = useState(false);
+
   useEffect(()=>{
     if(refreshToken) return;
     if(!sessionStorage.getItem('refresh_token')) return;
@@ -149,6 +150,15 @@ function App(){
     } else if(!name.trim() && playlist.length > 0) return setPlaylistStat('emptyName')
   }
 
+  const handleLogout = () => {
+    setLoggingOut(true)
+    setTimeout(() => {
+      sessionStorage.clear();
+      window.location.reload()
+      return;
+    }, 500);
+  }
+
   return(
     <>
     <header className={styles.header}>
@@ -169,6 +179,7 @@ function App(){
       <SearchBar onSearch={handleSearch}/>
       <Results list={tracks} onAdd={handleAdd} status={status}/>
       <Playlist list={playlist} onRemove={handleRemove} onSave={name=> handlePlaylistCreation(name)} status={playlistStat}/>
+    {accessToken && <div className={`${styles.logout} ${loggingOut ? styles.loggingOut : ''}`}><button disabled={loggingOut}onClick={handleLogout}>Logout</button></div>}
     </div>
     <div className={styles.spotifyImg}>
       <a href='https://developer.spotify.com/' target="_blank"> <img src='./images/spotify.png'></img></a>

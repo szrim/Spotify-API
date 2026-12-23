@@ -5,7 +5,7 @@ body {
 .app{
   display:grid;
   grid-template-columns: 2.5fr 1.5fr;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto 1fr 0.5fr;
   column-gap: 3rem;
   row-gap: 3em;
   padding: 5% 10%;
@@ -126,4 +126,47 @@ body {
 .header a:hover{
   text-decoration: underline;
     color: #ce8e17;
+}
+
+@keyframes log {
+  from{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to{
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+.logout{
+  grid-row-start: 3;
+  grid-column: 1 / -1;
+  display: flex;
+  justify-self: center;
+  align-self: flex-start;
+}
+
+.logout button{
+  border-radius: 8px;
+  color: black;
+  background: #1DB954;
+  padding: 1rem 0;
+  width: 100px;
+  font-size: small;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.loggingOut{
+  animation: log 0.5s ease-out forwards;
+  pointer-events: none;
+}
+
+.logout button:hover:not(:disabled) {
+  background: #E5484D;
+  color: white;
+  transform: translateY(-2px);
+  cursor: pointer;
+  border-radius: 10px;
 }
