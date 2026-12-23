@@ -60,9 +60,11 @@ const getAccessToken = async code => {
     },
     body: params
   })
+  if(!response.ok) throw new Error(parse.error)
   const parse = await response.json();
 
-  if(!response.ok) throw new Error(parse.error)
+  // sessionStorage.setItem('refresh_token', parse.refresh_token)
+  // sessionStorage.setItem('expires_at', Date.now() + parse.expires_in * 1000)
   return parse;
 }
 

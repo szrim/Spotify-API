@@ -17,22 +17,27 @@ function App(){
   const hasRun = useRef(false);
   const controllerRef = useRef(null);
   
-  useEffect(()=> {
+  useEffect(()=>{
+    if(refreshToken) return;
     if(!sessionStorage.getItem('refresh_token')) return;
-    if(!refreshToken && !expiresAt){
-      getRefreshToken(sessionStorage.getItem('refresh_token')).then(res => {
-        if(res.access_token){
-          setAccessToken(res.access_token)
-          setExpiresAt(Date.now() + res.expires_in * 1000)
-          if(res.refreshToken) setRefreshToken(res.refreshToken)
-            return;
+    getRefreshToken(sessionStorage.getItem('refresh_token')).then(res => {
+      if(res.access_token){
+        setAccessToken(res.access_token)
+        setExpiresAt(Date.now() + res.expires_in * 1000)
+        if(res.refresh_token){
+          setRefreshToken(res.refresh_token)
+          return
         }
-      }).catch(err => {throw new Error(err)})
-      return;
-    }
+        return;
+      }
+    }).catch(e => {throw new Error(err)})
+  }, [])
+
+  useEffect(()=>{
+    if(!refreshToken) return;
     sessionStorage.setItem('refresh_token', refreshToken)
     sessionStorage.setItem('expires_at', expiresAt)
-  }, [refreshToken, expiresAt])
+  }, [refreshToken, accessToken, expiresAt])
 
   useEffect(() => {
     if(playlistStat !== 'success' && playlistStat !== 'error' && playlistStat !== 'emptyName') return;
