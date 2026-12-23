@@ -16,7 +16,16 @@ function App(){
   const [playlistStat, setPlaylistStat] = useState('empty')
   const hasRun = useRef(false);
   const controllerRef = useRef(null);
-
+  
+  useEffect(()=> {
+    if(!refreshToken && !expiresAt){
+      setRefreshToken(sessionStorage.getItem('refresh_token'))
+      setExpiresAt(sessionStorage.getItem('expires_at'))
+      return;
+    }
+    sessionStorage.setItem('refresh_token', refreshToken)
+    sessionStorage.setItem('expires_at', expiresAt)
+  }, [refreshToken, expiresAt])
 
   useEffect(() => {
     if(playlistStat !== 'success' && playlistStat !== 'error' && playlistStat !== 'emptyName') return;
@@ -27,7 +36,6 @@ function App(){
   }, [playlistStat])
   
   useEffect(()=> {
-    if(accessToken) console.log('Logged in')
     if(window.location.pathname === '/callback'){
       const code = getAuthCode();
       if(hasRun.current) return;
@@ -38,6 +46,7 @@ function App(){
           setAccessToken(response.access_token)
           setRefreshToken(response.refresh_token)
           setExpiresAt(Date.now() + response.expires_in * 1000)
+          sessionStorage.removeItem('code_verifier');
         } 
         window.history.replaceState({}, document.title, '/');
       })
@@ -46,6 +55,7 @@ function App(){
       })
     }
   }, [])
+
 
   useEffect(()=>{
     if(!refreshToken || !expiresAt) return;
@@ -148,6 +158,7 @@ function App(){
       <Results list={tracks} onAdd={handleAdd} status={status}/>
       <Playlist list={playlist} onRemove={handleRemove} onSave={name=> handlePlaylistCreation(name)} status={playlistStat}/>
     </div>
+    {}
     </>
   )
 }
