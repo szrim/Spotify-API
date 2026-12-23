@@ -1,4 +1,7 @@
 const clientId = import.meta.env.VITE_CLIENT_ID;
+const redirectUri = import.meta.env.DEV
+  ? 'http://127.0.0.1:5173/callback'
+  : 'https://jammming-api.netlify.app/callback';
 
 const createVerifier = () => {
   const makeBytes = new Uint8Array(32);
@@ -30,7 +33,7 @@ const redirect = async () => {
   const searchParams = new URLSearchParams({
     client_id: clientId,
     response_type: 'code',
-    redirect_uri: 'https://jammming-api.netlify.app/callback',
+    redirect_uri: redirectUri,
     scope: 'user-read-private user-read-email playlist-modify-public playlist-modify-private',
     code_challenge_method: 'S256',
     code_challenge: challenge
@@ -48,7 +51,7 @@ const getAccessToken = async code => {
   const params = new URLSearchParams({
     grant_type: 'authorization_code',
     code,
-    redirect_uri: 'https://jammming-api.netlify.app/callback',
+    redirect_uri: redirectUri,
     client_id: clientId,
     code_verifier: sessionStorage.getItem('code_verifier')
   });
