@@ -154,7 +154,7 @@ function App(){
     <header className={styles.header}>
       <h1>Jammming</h1>
       <h3>Discover tracks, and build your next playlist.</h3>
-      <p className={styles.credit}>A Spotify API Project by SZRim</p>
+      <p className={styles.credit}>A Spotify API Project by <a href="https://szrim.github.io" target="_blank">SZRim</a></p>
     </header>
     {(playlistStat === 'success' || playlistStat === 'error' || playlistStat === 'emptyName') && (
       <div className={`${styles.toast} ${
@@ -170,7 +170,9 @@ function App(){
       <Results list={tracks} onAdd={handleAdd} status={status}/>
       <Playlist list={playlist} onRemove={handleRemove} onSave={name=> handlePlaylistCreation(name)} status={playlistStat}/>
     </div>
-    {}
+    <div className={styles.spotifyImg}>
+      <a href='https://developer.spotify.com/' target="_blank"> <img src='./images/spotify.png'></img></a>
+    </div>
     </>
   )
 }

@@ -100,3 +100,30 @@ body {
   font-size: 18px;
   font-weight: bold;
 }
+
+.spotifyImg {
+  display: flex;
+  justify-content: center;
+  margin: 0.5rem 0;
+}
+
+.spotifyImg img {
+  height: 2rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.spotifyImg img:hover{
+  cursor:pointer;
+  transform: translateY(-2px);
+}
+
+.header a{
+  text-decoration: none;
+  color: #1DB954;
+}
+
+.header a:hover{
+  text-decoration: underline;
+    color: #ce8e17;
+}
